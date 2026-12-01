@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CHITHRAM · ചിത്രം — Stories captured through my lens</title>
+<meta name="description" content="CHITHRAM (ചിത്രം) — a personal photography collection of moments, places and perspectives, explored through an illustrated heritage village.">
+<meta name="theme-color" content="#f3ede1">
+<!-- Social / WhatsApp link preview (replace relative path with full https:// URL once deployed) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CHITHRAM · ചിത്രം">
+<meta property="og:title" content="CHITHRAM · ചിത്രം — Stories captured through my lens">
+<meta property="og:description" content="CHITHRAM (ചിത്രം) — a personal photography collection of moments, places and perspectives, explored through an illustrated heritage village.">
+<meta property="og:image" content="assets/logo/preview.jpeg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="CHITHRAM · ചിത്രം — Stories captured through my lens">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CHITHRAM · ചിത്രം — Stories captured through my lens">
+<meta name="twitter:description" content="CHITHRAM (ചിത്രം) — a personal photography collection of moments, places and perspectives, explored through an illustrated heritage village.">
+<meta name="twitter:image" content="assets/logo/preview.jpeg">
+<link rel="image_src" href="assets/logo/preview.jpeg">
+<link rel="icon" type="image/png" href="assets/icons/favicon.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" href="assets/photos/original/part1/frame-156.webp" as="image">
+<style>
+/* ================================================================
+   CHITHRAM — typography (local Cormorant, no external font service)
+   ================================================================ */
+@font-face {
+  font-family: "Cormorant";
+  src: url("assets/fonts/Cormorant/Cormorant-VariableFont_wght.woff2") format("woff2"),
+       url("assets/fonts/Cormorant/Cormorant-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant";
+  src: url("assets/fonts/Cormorant/Cormorant-Italic-VariableFont_wght.woff2") format("woff2"),
+       url("assets/fonts/Cormorant/Cormorant-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700; font-style: italic; font-display: swap;
+}
+
+/* ================================================================
+   Tokens
+   ================================================================ */
+:root {
+  --ivory: #f3ede1;
+  --ivory-2: #ece3d2;
+  --paper: #efe6cf;
+  --charcoal: #1e1b17;
+  --ink: #4b3b2b;
+  --ink-soft: #6b5843;
+  --muted: #7d7062;
+  --sand: #c9ad80;
+  --olive: #6f7a4c;
+  --brown: #7a5a3e;
+  --stone: #a9a08c;
+  --gold: #b0894a;
+  --line: rgba(75, 59, 43, .16);
+  --serif: "Cormorant", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(16px, 4.5vw, 64px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  /* Watermark: size is a share of each photograph's SHORT side */
+  --wm-opacity: .62;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ivory); color: var(--charcoal);
+  font: 400 17px/1.6 var(--serif);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+:where(img[width][height]) { height: auto; }   /* keep intrinsic proportions; specific rules below override */
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.eyebrow {
+  font: 500 .72rem/1 var(--sans); letter-spacing: .32em; text-transform: uppercase; color: var(--ink-soft);
+  display: inline-flex; align-items: center; gap: .9em;
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+
+/* ================================================================
+   Header
+   ================================================================ */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: max(14px, env(safe-area-inset-top)) var(--pad) 14px;
+  color: #fff; transition: background .5s var(--ease), color .5s, box-shadow .5s, padding .5s;
+}
+.site-header.is-solid {
+  background: rgba(243, 237, 225, .9); color: var(--charcoal);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--line); padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: 10px;
+}
+.brand { display: block; height: 34px; opacity: 0; transform: translateY(-6px); transition: opacity .5s, transform .5s var(--ease); pointer-events: none; }
+.brand img { height: 100%; width: auto; }
+.site-header.is-solid .brand { opacity: 1; transform: none; pointer-events: auto; }
+.site-nav { display: flex; gap: clamp(18px, 3vw, 40px); }
+.site-nav a {
+  text-decoration: none; font: 500 .72rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase;
+  padding: 10px 0; position: relative; opacity: .92;
+}
+.site-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 4px; height: 1px; background: currentColor; transition: right .4s var(--ease); }
+.site-nav a:hover::after, .site-nav a:focus-visible::after { right: 0; }
+.site-header:not(.is-solid) .site-nav a { text-shadow: 0 1px 12px rgba(0, 0, 0, .35); }
+
+/* ================================================================
+   1 · Hero
+   ================================================================ */
+.hero {
+  position: relative; height: 100vh; height: 100svh; min-height: 520px;
+  overflow: hidden; background: #22313a; color: #fff;
+}
+.hero-media { position: absolute; inset: -6% 0 0 0; will-change: transform; }
+.hero-media img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%;
+  animation: heroIn 2.6s var(--ease) both;
+}
+@keyframes heroIn { from { opacity: 0; transform: scale(1.1); filter: saturate(.6) brightness(1.1); } to { opacity: 1; transform: scale(1.02); } }
+.hero::before {   /* gentle veil: keeps logo/text legible on any crop */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(56% 42% at 50% 30%, rgba(20, 44, 78, .30), rgba(20, 44, 78, 0) 75%),
+    linear-gradient(180deg, rgba(12, 22, 36, .28) 0%, rgba(12, 22, 36, 0) 18%, rgba(12, 22, 36, 0) 78%, rgba(30, 20, 8, .38) 100%);
+}
+.hero-inner {
+  position: relative; z-index: 2; height: 100%;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: clamp(70px, 9vh, 110px) var(--pad) max(26px, env(safe-area-inset-bottom));
+}
+.hero-logo {
+  width: clamp(200px, 21vw, 340px); height: auto;
+  filter: drop-shadow(0 2px 18px rgba(8, 20, 32, .35));
+  animation: rise 1.6s .5s var(--ease) both;
+}
+.hero-words { margin-top: clamp(14px, 2.4vh, 26px); max-width: 760px; display: flex; flex-direction: column; align-items: center; }
+.hero-rule { display: block; width: 54px; height: 1px; margin: clamp(10px, 1.7vh, 18px) 0; background: rgba(255, 255, 255, .7); animation: fade 1.4s 1.15s both; }
+.hero-desc {
+  margin: 0; max-width: 46ch; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.3; font-weight: 500; text-wrap: balance;
+  text-shadow: 0 1px 16px rgba(10, 24, 44, .55);
+  animation: rise 1.4s 1.25s var(--ease) both;
+}
+.hero-tagline {
+  margin: 0; font-weight: 400; font-style: italic;
+  font-size: clamp(1.45rem, 2.7vw, 2.35rem); line-height: 1.15; letter-spacing: .01em;
+  text-shadow: 0 1px 18px rgba(8, 20, 32, .45);
+  animation: rise 1.4s 1s var(--ease) both;
+}
+.hero-sub {
+  margin: .5em auto 0; max-width: 60ch; font-size: clamp(.98rem, 1.15vw, 1.1rem); line-height: 1.4; text-wrap: balance; font-weight: 500; font-style: italic; opacity: .95;
+  text-shadow: 0 1px 14px rgba(10, 24, 44, .6);
+  animation: rise 1.4s 1.45s var(--ease) both;
+}
+.hero-foot { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 18px; animation: fade 1.6s 1.8s both; }
+.scroll-cue { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; font: 500 .62rem/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; opacity: .85; }
+.scroll-cue i { display: block; width: 1px; height: 44px; background: rgba(255, 255, 255, .35); position: relative; overflow: hidden; }
+.scroll-cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: #fff; animation: drip 2.2s 2.4s var(--ease) infinite; }
+@keyframes drip { to { top: 100%; } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ================================================================
+   Section shell
+   ================================================================ */
+.section { padding: clamp(72px, 11vw, 140px) var(--pad); }
+.section-head { max-width: 1480px; margin: 0 auto clamp(28px, 4vw, 52px); display: grid; gap: 14px; }
+.section-head h2 { margin: 0; font-weight: 400; font-size: clamp(2.3rem, 5vw, 4.1rem); line-height: 1; letter-spacing: -.005em; }
+.section-head h2 em { color: var(--brown); }
+.section-head p { margin: 0; max-width: 56ch; color: var(--muted); font-size: clamp(1.08rem, 1.4vw, 1.25rem); }
+.rule { display: flex; align-items: center; gap: 14px; justify-content: center; margin: 0 auto; color: var(--gold); }
+.rule::before, .rule::after { content: ""; height: 1px; width: min(18vw, 160px); background: currentColor; opacity: .55; }
+.rule span { width: 7px; height: 7px; border: 1px solid currentColor; transform: rotate(45deg); }
+
+/* ================================================================
+   2 · Village map
+   ================================================================ */
+.village { background: linear-gradient(180deg, var(--ivory) 0%, var(--ivory-2) 100%); }
+.map-wrap { position: relative; max-width: 1480px; margin: 0 auto; }
+.map-scroller { position: relative; border-radius: 4px; }
+.map-stage {
+  position: relative; aspect-ratio: 1600 / 1000; container-type: inline-size;
+  box-shadow: 0 40px 80px -40px rgba(60, 40, 20, .45), 0 2px 0 rgba(75, 59, 43, .08);
+  border-radius: 4px; overflow: hidden; background: var(--paper);
+  user-select: none; -webkit-user-select: none;
+}
+.map-stage > img.map-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map-cartouche {
+  position: absolute; left: 5.75%; top: 8.2%; width: 22.5%; height: 15%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55cqw;
+  color: var(--ink); text-align: center; pointer-events: none;
+}
+.map-cartouche img { width: 34%; height: auto; }
+.map-cartouche strong { font-weight: 500; font-style: italic; font-size: 1.75cqw; line-height: 1; }
+.map-cartouche small { font: 600 .62cqw/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: var(--ink-soft); }
+.map-cartouche .mini-rule { width: 46%; height: 1px; background: var(--gold); opacity: .8; }
+.map-label {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none;
+  font-style: italic; font-weight: 600; font-size: clamp(9px, 1.02cqw, 16px); color: var(--ink);
+  letter-spacing: .02em; text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper);
+}
+.map-label.paper { font-weight: 500; color: var(--ink-soft); letter-spacing: .14em; text-transform: uppercase; font-style: normal; font-size: clamp(8px, .72cqw, 12px); }
+
+.marker {
+  position: absolute; width: 0; height: 0; z-index: 3;
+  --s: clamp(30px, 2.7cqw, 44px);
+}
+.marker .pin {
+  position: absolute; left: 0; bottom: var(--stem, 26px); transform: translateX(-50%);
+  width: var(--s); height: var(--s); border-radius: 50%;
+  display: grid; place-items: center;
+  background: #f6efdf; color: var(--ink);
+  border: 1px solid var(--ink);
+  box-shadow: 0 0 0 3px rgba(246, 239, 223, .9), 0 0 0 4px rgba(176, 137, 74, .9), 0 10px 18px -6px rgba(40, 25, 10, .55);
+  transition: transform .45s var(--ease), background .3s, color .3s, box-shadow .3s;
+}
+.marker .pin svg { width: 52%; height: 52%; }
+.marker .stem { position: absolute; left: -.5px; bottom: 0; width: 1px; height: var(--stem, 26px); background: var(--ink); opacity: .75; }
+.marker .dot { position: absolute; left: -5px; top: -3px; width: 10px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .55; }
+.marker .tag {
+  position: absolute; left: calc(var(--s) / 2 + 9px); bottom: calc(var(--stem, 26px) + var(--s) / 2); transform: translateY(50%);
+  white-space: nowrap; pointer-events: none; font-style: italic; font-weight: 600; font-size: clamp(11px, 1.05cqw, 16px); color: var(--ink);
+  text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper), 0 0 9px var(--paper); transition: opacity .3s;
+}
+.marker.tag-left .tag { left: auto; right: calc(var(--s) / 2 + 9px); }
+.map-stage.has-focus .marker:not(.is-active) .tag { opacity: .45; }
+.marker .halo {
+  position: absolute; left: 0; bottom: var(--stem, 26px); width: var(--s); height: var(--s); transform: translateX(-50%);
+  border-radius: 50%; border: 1px solid var(--gold); opacity: 0; animation: halo 3.2s var(--ease) infinite;
+  animation-delay: var(--d, 0s);
+}
+@keyframes halo { 0% { opacity: .7; transform: translateX(-50%) scale(1); } 70%, 100% { opacity: 0; transform: translateX(-50%) scale(1.9); } }
+.marker .glow {
+  position: absolute; left: 0; top: 0; width: 14cqw; height: 9cqw; transform: translate(-50%, -50%) scale(.6);
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 214, .85), rgba(255, 244, 214, 0));
+  opacity: 0; transition: opacity .5s, transform .6s var(--ease); pointer-events: none; z-index: -1;
+}
+.marker:hover .pin, .marker:focus-visible .pin, .marker.is-active .pin {
+  transform: translateX(-50%) translateY(-5px) scale(1.14); background: var(--ink); color: #f6efdf;
+}
+.marker:hover .glow, .marker:focus-visible .glow, .marker.is-active .glow { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.map-stage.has-focus .marker:not(.is-active):not(:hover) .pin { opacity: .75; }
+.map-stage.has-focus .map-label { opacity: .55; transition: opacity .4s; }
+.marker button { position: absolute; left: 0; bottom: var(--stem, 26px); transform: translateX(-50%); width: calc(var(--s) + 14px); height: calc(var(--s) + 14px + var(--stem, 26px)); margin-bottom: calc(-1 * var(--stem, 26px)); border-radius: 22px; z-index: 2; }
+
+.map-card {
+  position: absolute; z-index: 10; left: 0; top: 0; width: clamp(220px, 19cqw, 280px);
+  background: #faf5ea; color: var(--charcoal);
+  border: 1px solid rgba(75, 59, 43, .25); border-radius: 3px;
+  box-shadow: 0 30px 60px -24px rgba(40, 25, 10, .55), 0 0 0 5px rgba(250, 245, 234, .55);
+  opacity: 0; visibility: hidden; transform: translateY(8px) scale(.97); transform-origin: var(--to, left center);
+  transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s .35s;
+}
+.map-card.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s; }
+.map-card .mc-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin: 8px 8px 0; background: var(--ivory-2); }
+.map-card .mc-photo img.ph { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease); }
+.map-card.is-open .mc-photo img.ph { transform: none; }
+.map-card .mc-photo .wm { width: 64px; }
+.map-card .mc-body { padding: 12px 16px 14px; }
+.map-card .mc-place { font-style: italic; color: var(--ink-soft); font-size: 1rem; }
+.map-card .mc-cat { font-size: 1.6rem; line-height: 1.05; font-weight: 500; margin: 2px 0 6px; }
+.map-card .mc-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font: 500 .64rem/1.2 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.map-card .mc-go { display: inline-flex; align-items: center; gap: 8px; color: var(--brown); font: 600 .64rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; padding: 8px 0 2px; }
+.map-card .mc-close { display: none; }
+
+.map-legend { list-style: none; margin: clamp(22px, 3vw, 34px) auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; max-width: 1100px; }
+.map-legend button {
+  display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px 9px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .35);
+  font-size: 1.05rem; font-weight: 500; transition: background .3s, color .3s, border-color .3s;
+}
+.map-legend button svg { width: 18px; height: 18px; color: var(--brown); transition: color .3s; }
+.map-legend button span { font: 500 .66rem/1 var(--sans); color: var(--muted); letter-spacing: .08em; }
+.map-legend button:hover, .map-legend button.is-active { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+.map-legend button:hover svg, .map-legend button.is-active svg, .map-legend button:hover span, .map-legend button.is-active span { color: var(--ivory); }
+.map-hint { display: none; text-align: center; margin: 12px 0 0; font: 500 .64rem/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+
+/* ================================================================
+   3 · Gallery — editorial collage
+   ================================================================ */
+.collection { background: var(--ivory); }
+.filters { max-width: 1480px; margin: 0 auto clamp(26px, 3.6vw, 46px); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; }
+.filters button {
+  position: relative; padding: 10px 14px; font-size: 1.16rem; font-weight: 500; color: var(--muted);
+  transition: color .3s;
+}
+.filters button sup { font: 600 .58rem/1 var(--sans); letter-spacing: .05em; margin-left: 3px; color: var(--sand); }
+.filters button::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform .45s var(--ease); }
+.filters button:hover { color: var(--charcoal); }
+.filters button[aria-pressed="true"] { color: var(--charcoal); font-style: italic; }
+.filters button[aria-pressed="true"]::after { transform: scaleX(1); }
+.filters .count { margin-left: auto; font: 500 .66rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); padding: 0 6px; }
+
+.collage {
+  --cols: 4; --gap: clamp(14px, 1.9vw, 28px);
+  max-width: 1480px; margin: 0 auto; display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: 4px; grid-auto-flow: row dense; column-gap: var(--gap);
+  transition: opacity .3s var(--ease);
+}
+.collage.is-switching { opacity: 0; }
+.tile { position: relative; margin: 0; padding-bottom: var(--gap); z-index: 1; }
+.tile[hidden] { display: none; }
+.tile.inset { padding-top: var(--inset-top, 0); }
+.tile.inset .frame { width: 84%; }
+.tile.inset.right .frame { margin-left: auto; }
+.tile .open { display: block; width: 100%; text-align: left; border-radius: 2px; }
+.frame {
+  position: relative; overflow: hidden; background: var(--ivory-2);
+  border-radius: 2px; transform-origin: var(--origin, center);
+  transition: transform .7s var(--ease), box-shadow .7s var(--ease), opacity .5s, filter .5s;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+.frame img.ph { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s var(--ease); }
+.frame img.ph.is-loaded { opacity: 1; }
+.tile-label {
+  position: absolute; left: 10px; z-index: 3; pointer-events: none;
+  padding: 5px 10px 6px; background: rgba(250, 245, 234, .92); color: var(--charcoal);
+  font-style: italic; font-weight: 500; font-size: .98rem; line-height: 1; border-radius: 2px;
+  opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease), transform .5s var(--ease);
+}
+.tile-label.top { top: 10px; } .tile-label.bottom { bottom: 10px; }
+.tile-label.right { left: auto; right: 10px; }
+.tile-label small { font: 600 .56rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-style: normal; margin-left: 6px; }
+
+/* reveal on scroll */
+.tile.reveal .frame { opacity: 0; transform: translateY(26px); }
+.tile.reveal.is-in .frame { opacity: 1; transform: none; transition-delay: var(--delay, 0ms); }
+
+/* pop-out interaction (hover on desktop, tap on touch) */
+.tile.is-pop { z-index: 20; }
+.tile.is-pop .frame { transform: scale(1.075); box-shadow: 0 34px 70px -22px rgba(30, 20, 10, .55), 0 8px 18px -8px rgba(30, 20, 10, .35); transition-delay: 0ms; }
+.tile.is-pop .tile-label { opacity: 1; transform: none; }
+.collage.is-popping .tile:not(.is-pop) .frame { opacity: .42; filter: saturate(.75); }
+@media (hover: none) {
+  .tile.is-pop .frame { transform: scale(1.04); }
+}
+
+/* watermark — HTML overlay, never baked into the photographs */
+.wm {
+  position: absolute; z-index: 2; height: auto; pointer-events: none; user-select: none;
+  opacity: var(--wm-opacity); width: var(--wm-w, 18%); min-width: 42px;
+}
+.wm.bl { left: var(--wm-x); bottom: var(--wm-y); }
+.wm.br { right: var(--wm-x); bottom: var(--wm-y); }
+.wm.bc { left: 50%; bottom: var(--wm-y); transform: translateX(-50%); }
+.wm.tl { left: var(--wm-x); top: var(--wm-y); }
+.wm.tr { right: var(--wm-x); top: var(--wm-y); }
+.wm.tc { left: 50%; top: var(--wm-y); transform: translateX(-50%); }
+
+/* ================================================================
+   Lightbox
+   ================================================================ */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: auto 1fr auto;
+  background: #14110d; color: #efe7d6;
+  opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility 0s .4s;
+  touch-action: pan-y;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; transition: opacity .4s var(--ease), visibility 0s; }
+.lb-top { display: flex; align-items: center; justify-content: space-between; padding: max(14px, env(safe-area-inset-top)) clamp(14px, 3vw, 32px) 6px; }
+.lb-count { font: 500 .68rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; opacity: .7; }
+.lb-close { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; transition: background .3s; }
+.lb-close:hover { background: rgba(255, 255, 255, .08); }
+.lb-close svg { width: 22px; height: 22px; }
+.lb-stage { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 clamp(8px, 7vw, 96px); }
+.lb-frame { position: relative; line-height: 0; transition: opacity .35s var(--ease), transform .45s var(--ease); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8); }
+.lb-frame.is-leaving { opacity: 0; transform: scale(.985); }
+.lb-frame img.lb-img { max-width: calc(100vw - 2 * clamp(8px, 7vw, 96px)); max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); width: auto; height: auto; }
+.lb-frame .wm { min-width: 64px; max-width: 150px; }
+.lb-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 26px; padding: 12px 16px max(16px, env(safe-area-inset-bottom)); min-height: 64px; }
+.lb-cat { font-style: italic; font-size: 1.35rem; }
+.lb-variant { display: inline-flex; border: 1px solid rgba(239, 231, 214, .3); border-radius: 999px; padding: 3px; }
+.lb-variant[hidden] { display: none; }
+.lb-variant button { padding: 7px 14px; border-radius: 999px; font: 500 .64rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; opacity: .7; transition: background .3s, color .3s, opacity .3s; }
+.lb-variant button[aria-pressed="true"] { background: #efe7d6; color: var(--charcoal); opacity: 1; }
+.lb-nav {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 56px; height: 56px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(239, 231, 214, .06); border: 1px solid rgba(239, 231, 214, .16); transition: background .3s;
+}
+.lb-nav:hover { background: rgba(239, 231, 214, .16); }
+.lb-nav svg { width: 22px; height: 22px; }
+.lb-prev { left: clamp(8px, 2vw, 28px); } .lb-next { right: clamp(8px, 2vw, 28px); }
+
+/* ================================================================
+   Footer
+   ================================================================ */
+.site-footer { background: var(--charcoal); color: #e9e0cd; text-align: center; padding: clamp(64px, 9vw, 110px) var(--pad) max(28px, env(safe-area-inset-bottom)); }
+.site-footer .f-logo { width: clamp(150px, 16vw, 210px); height: auto; margin: 0 auto 26px; opacity: .95; }
+.site-footer .f-name { font: 500 .72rem/1 var(--sans); letter-spacing: .4em; text-transform: uppercase; }
+.site-footer .f-name span[lang="ml"] { letter-spacing: .05em; text-transform: none; font-size: 1rem; font-family: "Noto Sans Malayalam", "Manjari", "Nirmala UI", "Kartika", var(--sans); margin-left: .5em; }
+.site-footer blockquote { margin: 26px auto 0; font-style: italic; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.2; max-width: 28ch; text-wrap: balance; }
+.site-footer .f-credit { margin: 22px 0 0; color: #b9ad97; font-size: 1.05rem; }
+.f-contact { font-style: normal; margin: 38px auto 0; padding-top: 30px; border-top: 1px solid rgba(233, 224, 205, .14); max-width: 560px; }
+.f-by { margin: 0; font-size: clamp(1.3rem, 2.2vw, 1.6rem); color: #efe7d6; }
+.f-by em { font-style: italic; color: #d8bd86; }
+.f-contact ul { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; }
+.f-contact li { display: flex; align-items: baseline; gap: 10px; }
+.f-contact li span { font: 500 .6rem/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: #8d826f; }
+.f-contact a { font-size: 1.15rem; color: #e9e0cd; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease), color .3s; padding-bottom: 2px; }
+.f-contact a:hover, .f-contact a:focus-visible { background-size: 100% 1px; color: #fff; }
+@media (max-width: 560px) { .f-contact ul { flex-direction: column; align-items: center; gap: 12px; } }
+.site-footer .rule { color: var(--gold); margin-top: 40px; }
+.to-top { margin: 34px auto 0; display: inline-flex; flex-direction: column; align-items: center; gap: 10px; font: 500 .62rem/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: #cfc4ad; }
+.to-top i { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(233, 224, 205, .35); display: grid; place-items: center; transition: transform .5s var(--ease), background .3s, color .3s; }
+.to-top:hover i { transform: translateY(-5px); background: #e9e0cd; color: var(--charcoal); }
+.to-top svg { width: 16px; height: 16px; }
+.f-copy { margin-top: 44px; font: 500 .62rem/1.6 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #8d826f; }
+
+.float-top {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50;
+  width: 48px; height: 48px; border-radius: 50%; background: rgba(243, 237, 225, .92); color: var(--ink);
+  box-shadow: 0 10px 24px -10px rgba(40, 25, 10, .5); display: grid; place-items: center;
+  opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .4s, transform .5s var(--ease);
+}
+.float-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.float-top svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.float-top svg.ring circle { fill: none; stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 144.5; stroke-dashoffset: calc(144.5 * (1 - var(--p, 0))); }
+.float-top svg.arrow { width: 16px; height: 16px; }
+
+/* ================================================================
+   Responsive
+   ================================================================ */
+@media (max-width: 1199px) { .collage { --cols: 3; } }
+@media (max-width: 819px) {
+  .collage { --cols: 2; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); padding-left: var(--pad); padding-right: var(--pad); }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button { white-space: nowrap; flex: none; font-size: 1.08rem; padding: 10px 11px; }
+  .filters .count { display: none; }
+  .lb-nav { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); transform: none; width: 50px; height: 50px; }
+  .lb-bottom { padding-left: 74px; padding-right: 74px; }
+  .lb-frame img.lb-img { max-width: calc(100vw - 16px); max-height: calc(100dvh - 190px); }
+  .lb-stage { padding: 0 8px; }
+}
+@media (max-width: 899px) {
+  /* the map becomes a pannable canvas rather than a shrunken picture */
+  .map-scroller { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 6px; scroll-snap-type: none; }
+  .map-scroller::-webkit-scrollbar { display: none; }
+  .map-stage { width: 860px; max-width: none; }
+  .map-hint { display: block; }
+}
+@media (max-width: 899px), (hover: none) {
+  .map-card { position: fixed; left: 12px !important; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); top: auto !important; width: auto; max-width: 460px; margin: 0 auto; display: grid; grid-template-columns: 42% 1fr; transform: translateY(20px); }
+  .map-card .mc-photo { margin: 8px 0 8px 8px; aspect-ratio: auto; min-height: 120px; }
+  .map-card .mc-body { padding: 12px 14px; display: flex; flex-direction: column; justify-content: center; }
+  .map-card .mc-cat { font-size: 1.4rem; }
+  .map-card { z-index: 70; }
+  .map-card .mc-go { padding: 10px 14px; margin: 6px 0 0 -2px; border: 1px solid var(--brown); border-radius: 999px; }
+  .map-card .mc-close { display: grid; place-items: center; position: absolute; top: -14px; right: -6px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--ivory); }
+  .map-card .mc-close svg { width: 14px; height: 14px; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .site-nav a { letter-spacing: .2em; font-size: .66rem; }
+  .brand { height: 28px; }
+  .hero-inner { padding-top: clamp(76px, 11vh, 100px); }
+  .hero-logo { width: min(50vw, 200px); }
+  .hero-media img { object-position: 64% 50%; }
+  .hero-tagline { font-size: 1.22rem; }
+  .hero-words { margin-top: 10px; }
+  .hero-rule { margin: 9px 0; width: 40px; }
+  .hero-desc { font-size: 1.06rem; max-width: 30ch; }
+  .hero-sub { font-size: .9rem; max-width: 36ch; margin-top: .4em; }
+  .tile-label { font-size: .86rem; left: 6px; padding: 4px 7px 5px; }
+  .tile-label.top { top: 6px; } .tile-label.bottom { bottom: 6px; } .tile-label.right { right: 6px; }
+  .tile-label small { display: none; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero-inner { padding-top: 56px; }
+  .hero-logo { width: clamp(140px, 18vw, 220px); }
+  .hero-tagline, .hero-rule { display: none; }
+  .hero-words { margin-top: 10px; max-width: none; }
+  .hero-desc { font-size: 1rem; max-width: none; }
+  .hero-sub { font-size: .84rem; max-width: none; margin-top: .25em; }
+  .scroll-cue { display: none; }
+  .scroll-cue i { height: 26px; }
+  .lb-frame img.lb-img { max-height: calc(100dvh - 120px); }
+  .lb-top { padding-top: 6px; } .lb-bottom { min-height: 48px; padding-top: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .tile.reveal .frame { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top" aria-label="CHITHRAM — back to top"><img src="assets/logo/chithram-logo-black.png" alt="CHITHRAM" width="1458" height="771"></a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="#village">The Village</a>
+    <a href="#collection">The Collection</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- 1 · Cinematic landing ------------------------------------------------>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-media" id="heroMedia">
+      <picture>
+        <img src="assets/photos/original/part1/frame-156.webp" alt="Sandstone rooftops stretching to the horizon under a wide blue sky, with a flock of birds in flight" width="2000" height="1125" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="hero-inner">
+      <h1 class="sr-only">CHITHRAM — ചിത്രം</h1>
+      <img class="hero-logo" src="assets/logo/chithram-logo-white.png" alt="ചിത്രം · CHITHRAM" width="1458" height="771">
+      <div class="hero-words">
+        <p class="hero-tagline">Stories captured through my lens.</p>
+        <span class="hero-rule" aria-hidden="true"></span>
+        <p class="hero-desc">Every frame captures a moment, a place or a feeling worth remembering.</p>
+        <p class="hero-sub">An independent collection of photographs captured using the Google&nbsp;Pixel&nbsp;7 and iPhone&nbsp;17.</p>
+      </div>
+      <div class="hero-foot">
+        <a class="scroll-cue" href="#village" aria-label="Scroll to the village map"><span>Scroll</span><i></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Interactive heritage village map ------------------------------->
+  <section class="section village" id="village" aria-labelledby="villageTitle">
+    <div class="section-head">
+      <span class="eyebrow">The Village</span>
+      <h2 id="villageTitle">Wander through <em>the village</em></h2>
+      <p>Every corner of this little village keeps a different kind of photograph. Hover over a marker — or tap it — to peek inside, then step in to see the whole collection.</p>
+    </div>
+    <div class="map-wrap">
+      <div class="map-scroller" id="mapScroller">
+        <div class="map-stage" id="mapStage">
+          <img class="map-art" src="assets/map/village-map.svg" alt="An illustrated isometric heritage village on an antique map: a temple and stepped temple tank, a market lane, a courtyard house, a banyan grove, a ferry ghat on the river, a potters' yard and a lookout hill." width="1600" height="1000" draggable="false">
+          <div class="map-cartouche" aria-hidden="true">
+            <img src="assets/logo/chithram-logo-black.png" alt="" width="1458" height="771">
+            <div class="mini-rule"></div>
+            <strong>A Map of the Village</strong>
+            <small id="cartoucheCount">Seven places</small>
+          </div>
+          <div id="mapLabels" aria-hidden="true"></div>
+          <div id="mapMarkers"></div>
+        </div>
+      </div>
+      <aside class="map-card" id="mapCard" aria-live="polite">
+            <button class="mc-close" type="button" aria-label="Close preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+            <div class="mc-photo"><img class="ph" alt=""><img class="wm" alt="" aria-hidden="true"></div>
+            <div class="mc-body">
+              <div class="mc-place"></div>
+              <div class="mc-cat"></div>
+              <div class="mc-meta"><span class="mc-count"></span><button class="mc-go" type="button">View collection <span aria-hidden="true">→</span></button></div>
+            </div>
+          </aside>
+      <p class="map-hint">← Drag to explore the village →</p>
+      <ul class="map-legend" id="mapLegend" aria-label="Places in the village"></ul>
+    </div>
+  </section>
+
+  <!-- 3 · Editorial photography collage ---------------------------------->
+  <section class="section collection" id="collection" aria-labelledby="collectionTitle">
+    <div class="section-head">
+      <span class="eyebrow">The Collection</span>
+      <h2 id="collectionTitle">Photographs</h2>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter photographs by category"></div>
+    <div class="collage" id="collage"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img class="f-logo" src="assets/logo/chithram-logo-white.png" alt="ചിത്രം · CHITHRAM" width="1458" height="771" loading="lazy">
+  <div class="f-name">CHITHRAM <span lang="ml">ചിത്രം</span></div>
+  <blockquote>“Every photograph holds a story.”</blockquote>
+  <p class="f-credit">Photographed using Google Pixel 7 and iPhone 17.</p>
+  <address class="f-contact" aria-label="Contact">
+    <p class="f-by">Photography by <em>Vinayak</em></p>
+    <ul>
+      <li><span>Email</span><a href="mailto:vinayakhow@gmail.com">vinayakhow@gmail.com</a></li>
+      <li><span>Mobile</span><a href="tel:+917510827167">+91 7510827167</a></li>
+    </ul>
+  </address>
+  <div class="rule" aria-hidden="true"><span></span></div>
+  <a class="to-top" href="#top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19V5M6 11l6-6 6 6"/></svg></i>Back to top</a>
+  <div class="f-copy">© <span id="year"></span> CHITHRAM · All photographs are original work</div>
+</footer>
+
+<a class="float-top" id="floatTop" href="#top" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23"/></svg>
+  <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</a>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photograph viewer" aria-hidden="true">
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount"></span>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close viewer (Escape)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <div class="lb-frame" id="lbFrame">
+      <img class="lb-img" id="lbImg" alt="">
+      <img class="wm" id="lbWm" alt="" aria-hidden="true">
+    </div>
+  </div>
+  <div class="lb-bottom">
+    <span class="lb-cat" id="lbCat"></span>
+    <div class="lb-variant" id="lbVariant" role="group" aria-label="Edit" hidden>
+      <button type="button" data-v="colour" aria-pressed="true">Colour</button>
+      <button type="button" data-v="mono" aria-pressed="false">Monochrome</button>
+    </div>
+  </div>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photograph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+/* ==================================================================
+   CONFIGURATION
+   ------------------------------------------------------------------
+   WATERMARK  — global size / margin / opacity of the CHITHRAM mark.
+                size and margin are shares of each photo's SHORT side.
+   PHOTOS     — every gallery photograph. "wm" holds its watermark
+                position (bl, br, bc, tl, tr, tc) and tone ("light" =
+                white logo, "dark" = black logo). Positions were chosen
+                by an analysis script (face detection + calm-area
+                search, bottom corners preferred) and then checked by
+                eye; edit any entry to move a watermark.
+   ================================================================== */
+const WATERMARK = { size: 0.20, margin: 0.035, opacity: 0.62, lightboxSize: 0.14 };
+
+const CATEGORIES = [
+  { key: "architecture", label: "Architecture",       place: "The Temple",      preview: "p2-118", icon: '<path d="M3 20.5h18M5.5 20.5V12M18.5 20.5V12M4 12h16M6.5 12 12 5.5 17.5 12M12 5.5V3M10 20.5v-4.2a2 2 0 0 1 4 0v4.2"/>' },
+  { key: "nature",       label: "Nature",             place: "Banyan Grove",    preview: "p2-116", icon: '<path d="M5 19.5C5 11 10.5 5 19.5 4.5 19.5 13.5 13.5 19.5 5 19.5Z"/><path d="M5 19.5 13 11.5M9.5 15H13M11.5 13V9.8"/>' },
+  { key: "streets",      label: "Street Photography", place: "Market Lane",     preview: "p1-130", icon: '<path d="M12 2.5v2M8.5 4.5h7l-1.2 3H9.7Z"/><rect x="8.6" y="7.5" width="6.8" height="9" rx="1"/><path d="M8 16.5h8M12 16.5v4.5M10.4 11h3.2"/>' },
+  { key: "portraits",    label: "People & Portraits", place: "Courtyard House", preview: "p2-084", icon: '<circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.5c.8-4.3 3.6-6.6 7.2-6.6s6.4 2.3 7.2 6.6"/>' },
+  { key: "travel",       label: "Travel",             place: "Ferry Ghat",      preview: "p2-090", icon: '<path d="M2.8 15.5h18.4l-2.6 4H5.4Z"/><path d="M12 15.5V3.5l6.2 9.6H12M12 6.2 6.6 13.1H12"/>' },
+  { key: "landscapes",   label: "Landscapes",         place: "Lookout Hill",    preview: "p1-055", icon: '<path d="M2 19.5 8.6 9.8l4 5.6 3-3.8 6.4 7.9Z"/><circle cx="16.2" cy="6.2" r="1.9"/>' },
+  { key: "details",      label: "Details & Textures", place: "Potters' Yard",   preview: "p2-119", icon: '<circle cx="10.3" cy="10.3" r="6.1"/><path d="M14.8 14.8 20.6 20.6M7.6 9.2h5.4M7.6 11.6h5.4"/>' }
+];
+
+const MAP = {"anchors":{"architecture":[51.54,25.07,30],"portraits":[44.65,58.51,30],"travel":[54.32,66.49,24],"details":[32.52,55.47,28],"landscapes":[47.94,21.18,52],"nature":[34.99,39.13,34],"streets":[66.87,43.31,26]},"labels":{"The River":[89.08,68.2],"Scale of Paces":[13.1,93.6],"To the Coast":[12.77,52.24],"To the Hills":[65.43,8.35]}};
+
+const PHOTOS = [{"id":"p1-029","cat":"portraits","w":1357,"h":2000,"src":"part1/frame-029.webp","wm":{"pos":"tl","tone":"light"},"bw":1},{"id":"p1-023","cat":"architecture","w":2000,"h":1125,"src":"part1/frame-023.webp","wm":{"pos":"br","tone":"dark"},"feature":1,"bw":1},{"id":"p1-016","cat":"landscapes","w":1250,"h":703,"src":"part1/frame-016.webp","wm":{"pos":"br","tone":"light"},"feature":1,"bw":1},{"id":"p1-037","cat":"architecture","w":2000,"h":1125,"src":"part1/frame-037.webp","wm":{"pos":"br","tone":"light"},"bw":1},{"id":"p1-010","cat":"streets","w":585,"h":1024,"src":"part1/frame-010.webp","wm":{"pos":"bl","tone":"light"},"bw":1},{"id":"p1-041","cat":"streets","w":1125,"h":2000,"src":"part1/frame-041.webp","wm":{"pos":"br","tone":"light"},"bw":1},{"id":"p1-040","cat":"landscapes","w":1125,"h":2000,"src":"part1/frame-040.webp","wm":{"pos":"br","tone":"light"},"bw":1},{"id":"p1-021","cat":"streets","w":1250,"h":703,"src":"part1/frame-021.webp","wm":{"pos":"tl","tone":"dark"},"bw":1},{"id":"p1-009","cat":"streets","w":703,"h":1250,"src":"part1/frame-009.webp","wm":{"pos":"br","tone":"light"},"bw":1},{"id":"p1-027","cat":"architecture","w":2000,"h":1481,"src":"part1/frame-027.webp","wm":{"pos":"br","tone":"light"},"bw":1},{"id":"p1-031","cat":"landscapes","w":2000,"h":1125,"src":"part1/frame-031.webp","wm":{"pos":"tl","tone":"dark"},"feature":1,"bw":1},{"id":"p1-126","cat":"architecture","w":2000,"h":1125,"src":"part1/frame-126.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p1-130","cat":"streets","w":1125,"h":2000,"src":"part1/frame-130.webp","wm":{"pos":"br","tone":"light"}},{"id":"p1-026","cat":"portraits","w":2000,"h":1125,"src":"part1/frame-026.webp","wm":{"pos":"tr","tone":"dark"},"bw":1},{"id":"p2-105","cat":"nature","w":2000,"h":1125,"src":"part2/frame-105.webp","wm":{"pos":"bl","tone":"light"},"mono":{"id":"p1-038","src":"part1/frame-038.webp","wm":{"pos":"bl","tone":"light"}}},{"id":"p2-092","cat":"travel","w":1125,"h":2000,"src":"part2/frame-092.webp","wm":{"pos":"tl","tone":"light"}},{"id":"p1-157","cat":"details","w":1137,"h":2000,"src":"part1/frame-157.webp","wm":{"pos":"bl","tone":"dark"},"inset":"left"},{"id":"p1-057","cat":"landscapes","w":2000,"h":1125,"src":"part1/frame-057.webp","wm":{"pos":"tl","tone":"dark"},"feature":1},{"id":"p1-144","cat":"architecture","w":1250,"h":563,"src":"part1/frame-144.webp","wm":{"pos":"tl","tone":"light"}},{"id":"p1-135","cat":"streets","w":2000,"h":1125,"src":"part1/frame-135.webp","wm":{"pos":"tl","tone":"light"}},{"id":"p1-142","cat":"portraits","w":2000,"h":1125,"src":"part1/frame-142.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p2-110","cat":"nature","w":1250,"h":2000,"src":"part2/frame-110.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p2-091","cat":"travel","w":2000,"h":1125,"src":"part2/frame-091.webp","wm":{"pos":"tl","tone":"light"},"feature":1},{"id":"p2-104","cat":"details","w":2000,"h":1125,"src":"part2/frame-104.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-075","cat":"landscapes","w":1250,"h":703,"src":"part1/frame-075.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p2-123","cat":"architecture","w":2000,"h":1125,"src":"part2/frame-123.webp","wm":{"pos":"tl","tone":"light"}},{"id":"p1-134","cat":"streets","w":1549,"h":2000,"src":"part1/frame-134.webp","wm":{"pos":"br","tone":"dark"}},{"id":"p1-005","cat":"portraits","w":731,"h":1300,"src":"part1/frame-005.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p1-067","cat":"nature","w":703,"h":1250,"src":"part1/frame-067.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p2-086","cat":"travel","w":1125,"h":2000,"src":"part2/frame-086.webp","wm":{"pos":"tr","tone":"light"},"inset":"right"},{"id":"p1-024","cat":"details","w":1250,"h":704,"src":"part1/frame-024.webp","wm":{"pos":"br","tone":"dark"},"feature":1,"bw":1},{"id":"p2-099","cat":"landscapes","w":2000,"h":1125,"src":"part2/frame-099.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p1-151","cat":"architecture","w":2000,"h":1135,"src":"part1/frame-151.webp","wm":{"pos":"tl","tone":"light"}},{"id":"p1-011","cat":"streets","w":1250,"h":563,"src":"part1/frame-011.webp","wm":{"pos":"tr","tone":"light"},"bw":1},{"id":"p1-002","cat":"portraits","w":1300,"h":731,"src":"part1/frame-002.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p2-095","cat":"nature","w":1500,"h":2000,"src":"part2/frame-095.webp","wm":{"pos":"br","tone":"light"}},{"id":"p1-058","cat":"travel","w":2000,"h":1125,"src":"part1/frame-058.webp","wm":{"pos":"tl","tone":"dark"}},{"id":"p1-073","cat":"details","w":1125,"h":2000,"src":"part1/frame-073.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p2-080","cat":"landscapes","w":1125,"h":2000,"src":"part2/frame-080.webp","wm":{"pos":"br","tone":"light"}},{"id":"p2-120","cat":"architecture","w":2000,"h":1125,"src":"part2/frame-120.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p1-133","cat":"streets","w":1030,"h":2000,"src":"part1/frame-133.webp","wm":{"pos":"br","tone":"light"}},{"id":"p1-141","cat":"portraits","w":1125,"h":2000,"src":"part1/frame-141.webp","wm":{"pos":"bl","tone":"dark"},"inset":"left"},{"id":"p2-077","cat":"nature","w":1250,"h":703,"src":"part2/frame-077.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-069","cat":"travel","w":703,"h":1250,"src":"part1/frame-069.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-062","cat":"details","w":703,"h":1250,"src":"part1/frame-062.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p2-112","cat":"landscapes","w":2000,"h":1125,"src":"part2/frame-112.webp","wm":{"pos":"tl","tone":"dark"},"feature":1},{"id":"p1-006","cat":"architecture","w":1300,"h":731,"src":"part1/frame-006.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p1-137","cat":"streets","w":2000,"h":1125,"src":"part1/frame-137.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p2-113","cat":"nature","w":2000,"h":1125,"src":"part2/frame-113.webp","wm":{"pos":"tl","tone":"dark"}},{"id":"p2-117","cat":"travel","w":2000,"h":1125,"src":"part2/frame-117.webp","wm":{"pos":"tr","tone":"dark"},"feature":1},{"id":"p1-061","cat":"details","w":1125,"h":2000,"src":"part1/frame-061.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-051","cat":"landscapes","w":1126,"h":2000,"src":"part1/frame-051.webp","wm":{"pos":"bl","tone":"light"},"inset":"right"},{"id":"p2-122","cat":"architecture","w":1125,"h":2000,"src":"part2/frame-122.webp","wm":{"pos":"tr","tone":"light"}},{"id":"p1-154","cat":"streets","w":1250,"h":703,"src":"part1/frame-154.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p1-003","cat":"portraits","w":1300,"h":731,"src":"part1/frame-003.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p2-106","cat":"nature","w":1125,"h":2000,"src":"part2/frame-106.webp","wm":{"pos":"bl","tone":"light"},"mono":{"id":"p1-039","src":"part1/frame-039.webp","wm":{"pos":"bl","tone":"light"}}},{"id":"p2-090","cat":"travel","w":2000,"h":1125,"src":"part2/frame-090.webp","wm":{"pos":"tl","tone":"light"}},{"id":"p1-013","cat":"details","w":1500,"h":2000,"src":"part1/frame-013.webp","wm":{"pos":"bl","tone":"light"},"bw":1},{"id":"p1-076","cat":"landscapes","w":1250,"h":703,"src":"part1/frame-076.webp","wm":{"pos":"br","tone":"light"},"feature":1},{"id":"p1-025","cat":"portraits","w":2000,"h":1125,"src":"part1/frame-025.webp","wm":{"pos":"tr","tone":"dark"},"bw":1},{"id":"p2-082","cat":"nature","w":2000,"h":1125,"src":"part2/frame-082.webp","wm":{"pos":"tl","tone":"light"}},{"id":"p2-124","cat":"travel","w":2000,"h":1125,"src":"part2/frame-124.webp","wm":{"pos":"tr","tone":"dark"},"feature":1},{"id":"p2-109","cat":"details","w":703,"h":1250,"src":"part2/frame-109.webp","wm":{"pos":"br","tone":"dark"},"inset":"left"},{"id":"p1-071","cat":"landscapes","w":1250,"h":703,"src":"part1/frame-071.webp","wm":{"pos":"tl","tone":"dark"}},{"id":"p1-004","cat":"architecture","w":731,"h":1300,"src":"part1/frame-004.webp","wm":{"pos":"tl","tone":"dark"}},{"id":"p2-084","cat":"portraits","w":1500,"h":2000,"src":"part2/frame-084.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p2-103","cat":"nature","w":703,"h":1250,"src":"part2/frame-103.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p2-097","cat":"travel","w":2000,"h":1125,"src":"part2/frame-097.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-140","cat":"details","w":1250,"h":704,"src":"part1/frame-140.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-074","cat":"landscapes","w":2000,"h":1125,"src":"part1/frame-074.webp","wm":{"pos":"br","tone":"light"},"feature":1},{"id":"p2-125","cat":"architecture","w":2000,"h":1125,"src":"part2/frame-125.webp","wm":{"pos":"bl","tone":"dark"}},{"id":"p1-064","cat":"streets","w":1250,"h":704,"src":"part1/frame-064.webp","wm":{"pos":"br","tone":"light"},"mono":{"id":"p1-012","src":"part1/frame-012.webp","wm":{"pos":"br","tone":"light"}}},{"id":"p1-070","cat":"portraits","w":1250,"h":531,"src":"part1/frame-070.webp","wm":{"pos":"br","tone":"light"}},{"id":"p1-066","cat":"nature","w":703,"h":1250,"src":"part1/frame-066.webp","wm":{"pos":"tl","tone":"dark"},"inset":"right"},{"id":"p2-089","cat":"travel","w":2000,"h":1125,"src":"part2/frame-089.webp","wm":{"pos":"tr","tone":"light"},"feature":1},{"id":"p2-119","cat":"details","w":1250,"h":563,"src":"part2/frame-119.webp","wm":{"pos":"bl","tone":"dark"}},{"id":"p1-072","cat":"landscapes","w":1125,"h":2000,"src":"part1/frame-072.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p2-101","cat":"architecture","w":703,"h":1250,"src":"part2/frame-101.webp","wm":{"pos":"tl","tone":"dark"}},{"id":"p1-128","cat":"streets","w":1125,"h":2000,"src":"part1/frame-128.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-008","cat":"portraits","w":731,"h":1300,"src":"part1/frame-008.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-060","cat":"nature","w":703,"h":1250,"src":"part1/frame-060.webp","wm":{"pos":"br","tone":"light"},"inset":"left"},{"id":"p2-098","cat":"travel","w":2000,"h":1125,"src":"part2/frame-098.webp","wm":{"pos":"tl","tone":"light"}},{"id":"p2-114","cat":"details","w":2000,"h":1125,"src":"part2/frame-114.webp","wm":{"pos":"br","tone":"light"}},{"id":"p2-083","cat":"landscapes","w":1125,"h":2000,"src":"part2/frame-083.webp","wm":{"pos":"br","tone":"dark"},"mono":{"id":"p1-030","src":"part1/frame-030.webp","wm":{"pos":"br","tone":"dark"}}},{"id":"p1-047","cat":"streets","w":1250,"h":703,"src":"part1/frame-047.webp","wm":{"pos":"br","tone":"light"},"mono":{"id":"p1-019","src":"part1/frame-019.webp","wm":{"pos":"br","tone":"light"}}},{"id":"p1-136","cat":"portraits","w":703,"h":1250,"src":"part1/frame-136.webp","wm":{"pos":"br","tone":"light"}},{"id":"p2-116","cat":"nature","w":1125,"h":2000,"src":"part2/frame-116.webp","wm":{"pos":"tr","tone":"light"}},{"id":"p2-081","cat":"travel","w":1125,"h":2000,"src":"part2/frame-081.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-127","cat":"architecture","w":2000,"h":1112,"src":"part1/frame-127.webp","wm":{"pos":"br","tone":"light"}},{"id":"p1-138","cat":"streets","w":1126,"h":2000,"src":"part1/frame-138.webp","wm":{"pos":"tl","tone":"dark"},"inset":"right"},{"id":"p1-145","cat":"portraits","w":1125,"h":2000,"src":"part1/frame-145.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p1-036","cat":"nature","w":1126,"h":2000,"src":"part1/frame-036.webp","wm":{"pos":"br","tone":"dark"},"bw":1},{"id":"p1-042","cat":"travel","w":1125,"h":2000,"src":"part1/frame-042.webp","wm":{"pos":"br","tone":"light"},"bw":1},{"id":"p1-056","cat":"landscapes","w":703,"h":1250,"src":"part1/frame-056.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-044","cat":"architecture","w":2000,"h":1125,"src":"part1/frame-044.webp","wm":{"pos":"br","tone":"light"},"feature":1,"bw":1},{"id":"p1-143","cat":"portraits","w":2000,"h":1125,"src":"part1/frame-143.webp","wm":{"pos":"bl","tone":"dark"}},{"id":"p1-035","cat":"nature","w":703,"h":1250,"src":"part1/frame-035.webp","wm":{"pos":"bl","tone":"light"},"inset":"left","bw":1},{"id":"p1-053","cat":"travel","w":703,"h":1250,"src":"part1/frame-053.webp","wm":{"pos":"br","tone":"light"}},{"id":"p1-017","cat":"landscapes","w":1250,"h":703,"src":"part1/frame-017.webp","wm":{"pos":"tl","tone":"light"},"bw":1},{"id":"p2-121","cat":"architecture","w":1125,"h":2000,"src":"part2/frame-121.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p2-107","cat":"streets","w":2000,"h":1125,"src":"part2/frame-107.webp","wm":{"pos":"tl","tone":"dark"},"feature":1},{"id":"p1-015","cat":"portraits","w":2000,"h":1125,"src":"part1/frame-015.webp","wm":{"pos":"bl","tone":"light"},"bw":1},{"id":"p2-085","cat":"nature","w":1125,"h":2000,"src":"part2/frame-085.webp","wm":{"pos":"tl","tone":"dark"}},{"id":"p1-054","cat":"travel","w":703,"h":1250,"src":"part1/frame-054.webp","wm":{"pos":"tr","tone":"light"}},{"id":"p1-063","cat":"landscapes","w":1250,"h":703,"src":"part1/frame-063.webp","wm":{"pos":"br","tone":"light"}},{"id":"p1-152","cat":"architecture","w":2000,"h":1210,"src":"part1/frame-152.webp","wm":{"pos":"tl","tone":"light"}},{"id":"p1-014","cat":"streets","w":1125,"h":2000,"src":"part1/frame-014.webp","wm":{"pos":"br","tone":"light"},"inset":"right","bw":1},{"id":"p1-018","cat":"portraits","w":703,"h":1250,"src":"part1/frame-018.webp","wm":{"pos":"tr","tone":"dark"},"bw":1},{"id":"p1-032","cat":"nature","w":2000,"h":1125,"src":"part1/frame-032.webp","wm":{"pos":"bl","tone":"light"},"feature":1,"bw":1},{"id":"p1-065","cat":"travel","w":1250,"h":703,"src":"part1/frame-065.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p1-131","cat":"architecture","w":2000,"h":1125,"src":"part1/frame-131.webp","wm":{"pos":"tr","tone":"dark"},"mono":{"id":"p1-028","src":"part1/frame-028.webp","wm":{"pos":"tr","tone":"light"}}},{"id":"p1-129","cat":"streets","w":1125,"h":2000,"src":"part1/frame-129.webp","wm":{"pos":"bl","tone":"dark"}},{"id":"p1-046","cat":"nature","w":1250,"h":703,"src":"part1/frame-046.webp","wm":{"pos":"tl","tone":"dark"},"mono":{"id":"p1-020","src":"part1/frame-020.webp","wm":{"pos":"tl","tone":"dark"}}},{"id":"p1-048","cat":"travel","w":703,"h":1250,"src":"part1/frame-048.webp","wm":{"pos":"tr","tone":"light"}},{"id":"p2-111","cat":"landscapes","w":2000,"h":1125,"src":"part2/frame-111.webp","wm":{"pos":"tr","tone":"dark"},"feature":1},{"id":"p2-118","cat":"architecture","w":1250,"h":563,"src":"part2/frame-118.webp","wm":{"pos":"tl","tone":"dark"}},{"id":"p1-033","cat":"streets","w":1250,"h":704,"src":"part1/frame-033.webp","wm":{"pos":"tl","tone":"dark"},"bw":1},{"id":"p2-102","cat":"nature","w":703,"h":1250,"src":"part2/frame-102.webp","wm":{"pos":"bl","tone":"dark"},"inset":"left"},{"id":"p1-156","cat":"travel","w":2000,"h":1125,"src":"part1/frame-156.webp","wm":{"pos":"tr","tone":"light"}},{"id":"p2-079","cat":"landscapes","w":2000,"h":1125,"src":"part2/frame-079.webp","wm":{"pos":"br","tone":"light"},"feature":1},{"id":"p1-001","cat":"architecture","w":1300,"h":731,"src":"part1/frame-001.webp","wm":{"pos":"tr","tone":"dark"}},{"id":"p1-139","cat":"streets","w":1250,"h":704,"src":"part1/frame-139.webp","wm":{"pos":"tr","tone":"light"}},{"id":"p1-034","cat":"nature","w":703,"h":1250,"src":"part1/frame-034.webp","wm":{"pos":"bl","tone":"light"},"bw":1},{"id":"p2-094","cat":"travel","w":2000,"h":1125,"src":"part2/frame-094.webp","wm":{"pos":"tl","tone":"dark"}},{"id":"p1-153","cat":"landscapes","w":2000,"h":1126,"src":"part1/frame-153.webp","wm":{"pos":"bl","tone":"light"},"feature":1},{"id":"p1-043","cat":"architecture","w":1125,"h":2000,"src":"part1/frame-043.webp","wm":{"pos":"bl","tone":"light"},"bw":1},{"id":"p1-059","cat":"nature","w":703,"h":1250,"src":"part1/frame-059.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p2-100","cat":"travel","w":707,"h":1250,"src":"part2/frame-100.webp","wm":{"pos":"bl","tone":"light"},"inset":"right"},{"id":"p1-045","cat":"landscapes","w":1250,"h":703,"src":"part1/frame-045.webp","wm":{"pos":"br","tone":"dark"}},{"id":"p1-155","cat":"streets","w":1250,"h":704,"src":"part1/frame-155.webp","wm":{"pos":"br","tone":"dark"}},{"id":"p2-108","cat":"travel","w":1125,"h":2000,"src":"part2/frame-108.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p2-093","cat":"landscapes","w":1125,"h":2000,"src":"part2/frame-093.webp","wm":{"pos":"tl","tone":"dark"}},{"id":"p1-049","cat":"travel","w":2000,"h":1125,"src":"part1/frame-049.webp","wm":{"pos":"br","tone":"light"},"feature":1},{"id":"p1-022","cat":"landscapes","w":1250,"h":703,"src":"part1/frame-022.webp","wm":{"pos":"br","tone":"light"},"bw":1},{"id":"p2-096","cat":"travel","w":2000,"h":1125,"src":"part2/frame-096.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-050","cat":"landscapes","w":703,"h":1250,"src":"part1/frame-050.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p2-087","cat":"travel","w":2000,"h":1125,"src":"part2/frame-087.webp","wm":{"pos":"tr","tone":"light"}},{"id":"p1-055","cat":"landscapes","w":703,"h":1250,"src":"part1/frame-055.webp","wm":{"pos":"bl","tone":"light"}},{"id":"p1-052","cat":"travel","w":1250,"h":704,"src":"part1/frame-052.webp","wm":{"pos":"br","tone":"light"},"feature":1},{"id":"p1-068","cat":"landscapes","w":1250,"h":703,"src":"part1/frame-068.webp","wm":{"pos":"br","tone":"light"}}];
+
+/* ================================================================== */
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)");
+  const CAT = Object.fromEntries(CATEGORIES.map(c => [c.key, c]));
+  const BYID = Object.fromEntries(PHOTOS.map(p => [p.id, p]));
+  const icon = (c) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c.icon}</svg>`;
+  const disp = (p, w, id = p.id) => `assets/photos/display/${p.cat}/${id}-${w}.webp`;
+  const orig = (src) => `assets/photos/original/${src}`;
+  const wmSrc = (tone) => `assets/logo/chithram-watermark-${tone === "dark" ? "black" : "white"}.png`;
+  document.documentElement.style.setProperty("--wm-opacity", WATERMARK.opacity);
+  $("#year").textContent = new Date().getFullYear();
+
+  /* Places a watermark <img> inside a box whose aspect ratio is w:h. */
+  function placeWatermark(el, w, h, wm, share = WATERMARK.size) {
+    const short = Math.min(w, h);
+    el.className = "wm " + wm.pos;
+    el.src = wmSrc(wm.tone);
+    el.style.setProperty("--wm-w", (share * short / w * 100).toFixed(2) + "%");
+    el.style.setProperty("--wm-x", (WATERMARK.margin * short / w * 100).toFixed(2) + "%");
+    el.style.setProperty("--wm-y", (WATERMARK.margin * short / h * 100).toFixed(2) + "%");
+  }
+
+  /* ---------------------------------------------------------- header */
+  const header = $("#siteHeader"), heroMedia = $("#heroMedia"), floatTop = $("#floatTop");
+  let ticking = false;
+  function onScroll() {
+    const y = scrollY, vh = innerHeight;
+    header.classList.toggle("is-solid", y > vh * 0.82);
+    floatTop.classList.toggle("is-on", y > vh * 1.2);
+    const max = document.documentElement.scrollHeight - vh;
+    floatTop.style.setProperty("--p", max > 0 ? (y / max).toFixed(3) : 0);
+    if (!reduceMotion && y < vh * 1.1) heroMedia.style.transform = `translate3d(0, ${(y * 0.22).toFixed(1)}px, 0)`;
+    ticking = false;
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* ----------------------------------------------------------- counts */
+  const counts = PHOTOS.reduce((a, p) => (a[p.cat] = (a[p.cat] || 0) + 1, a), {});
+  const isBW = (p) => !!(p.bw || p.mono);          // black & white photo, or one with a monochrome edit
+  counts.bw = PHOTOS.filter(isBW).length;
+  $("#cartoucheCount").textContent = `Seven places · ${PHOTOS.length} photographs`;
+
+  /* =========================================================== MAP === */
+  const stage = $("#mapStage"), card = $("#mapCard"), legend = $("#mapLegend"), wrap = $(".map-wrap");
+  const labelsHost = $("#mapLabels"), markersHost = $("#mapMarkers");
+
+  Object.entries(MAP.labels).forEach(([name, [x, y]]) => {
+    const el = document.createElement("span");
+    el.className = "map-label" + (/^(To the|The River|Scale)/.test(name) ? " paper" : "");
+    el.style.left = x + "%"; el.style.top = y + "%";
+    el.textContent = name;
+    labelsHost.appendChild(el);
+  });
+
+  const markers = {};
+  CATEGORIES.forEach((c, i) => {
+    const [x, y, stem] = MAP.anchors[c.key];
+    const m = document.createElement("div");
+    m.className = "marker" + (["streets", "details", "nature"].includes(c.key) ? " tag-left" : ""); m.dataset.cat = c.key;
+    m.style.left = x + "%"; m.style.top = y + "%";
+    m.style.setProperty("--stem", (stem || 26) + "px");
+    m.style.setProperty("--d", (i * 0.45).toFixed(2) + "s");
+    m.innerHTML = `<span class="glow"></span><span class="dot"></span><span class="stem"></span><span class="halo"></span>
+      <span class="pin">${icon(c)}</span><span class="tag">${c.place}</span>
+      <button type="button" aria-label="${c.place} — ${c.label}, ${counts[c.key]} photographs" aria-describedby="mapCard"></button>`;
+    markersHost.appendChild(m);
+    markers[c.key] = m;
+
+    const li = document.createElement("li");
+    li.innerHTML = `<button type="button" data-cat="${c.key}">${icon(c)}${c.label}<span>${counts[c.key]}</span></button>`;
+    legend.appendChild(li);
+  });
+
+  let activeKey = null, closeTimer = null;
+  const mcPh = $(".mc-photo img.ph", card), mcWm = $(".mc-photo .wm", card);
+  function openCard(key) {
+    clearTimeout(closeTimer);
+    const c = CAT[key], p = BYID[c.preview], m = markers[key];
+    activeKey = key;
+    Object.values(markers).forEach(el => el.classList.toggle("is-active", el === m));
+    $$("button", legend).forEach(b => b.classList.toggle("is-active", b.dataset.cat === key));
+    stage.classList.add("has-focus");
+    $(".mc-place", card).textContent = c.place;
+    $(".mc-cat", card).textContent = c.label;
+    $(".mc-count", card).textContent = `${counts[key]} photographs`;
+    mcPh.src = disp(p, 640); mcPh.alt = `${c.label} — preview photograph`;
+    placeWatermark(mcWm, 4, 3, { pos: "br", tone: p.wm.tone }, 0.24);
+    // position beside the marker (desktop); CSS turns it into a bottom sheet on touch / small screens
+    const [x, y, stem] = MAP.anchors[key];
+    const right = x < 62;
+    const wr = wrap.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    const ax = sr.left - wr.left + sr.width * x / 100, ay = sr.top - wr.top + sr.height * y / 100;
+    const ch = card.offsetHeight || 320;
+    card.style.left = right ? `${ax + 34}px` : `${ax - 34 - (card.offsetWidth || 250)}px`;
+    card.style.top = `${Math.max(sr.top - wr.top + 12, Math.min(ay - (stem || 26) - ch * 0.55, sr.bottom - wr.top - ch - 12))}px`;
+    card.style.setProperty("--to", right ? "left center" : "right center");
+    card.classList.add("is-open");
+  }
+  function closeCard(delay = 0) {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      card.classList.remove("is-open"); stage.classList.remove("has-focus"); activeKey = null;
+      Object.values(markers).forEach(el => el.classList.remove("is-active"));
+      $$("button", legend).forEach(b => b.classList.remove("is-active"));
+    }, delay);
+  }
+  function goToCategory(key) {
+    closeCard();
+    setFilter(key, true);
+    const top = $("#collection").getBoundingClientRect().top + scrollY - 40;
+    scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+  const touchLike = () => !canHover.matches || innerWidth < 900;
+  Object.entries(markers).forEach(([key, m]) => {
+    const btn = $("button", m);
+    m.addEventListener("mouseenter", () => { if (!touchLike()) openCard(key); });
+    m.addEventListener("mouseleave", () => { if (!touchLike()) closeCard(220); });
+    btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) openCard(key); });   // keyboard only
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (touchLike() && activeKey !== key) { openCard(key); return; }   // tap 1: preview
+      goToCategory(key);                                                    // tap 2 / click: open
+    });
+  });
+  card.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+  card.addEventListener("mouseleave", () => { if (!touchLike()) closeCard(200); });
+  $(".mc-go", card).addEventListener("click", (e) => { e.stopPropagation(); if (activeKey) goToCategory(activeKey); });
+  $(".mc-close", card).addEventListener("click", (e) => { e.stopPropagation(); closeCard(); });
+  document.addEventListener("click", (e) => { if (activeKey && !card.contains(e.target) && !e.target.closest(".marker") && !e.target.closest(".map-legend")) closeCard(); });
+  legend.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) goToCategory(b.dataset.cat); });
+  legend.addEventListener("mouseover", (e) => { const b = e.target.closest("button"); if (b && !touchLike()) openCard(b.dataset.cat); });
+  legend.addEventListener("mouseleave", () => { if (!touchLike()) closeCard(200); });
+  // start a pannable (mobile) map centred on the village
+  const scroller = $("#mapScroller");
+  const centreMap = () => { if (scroller.scrollWidth > scroller.clientWidth) scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2; };
+  centreMap(); addEventListener("load", centreMap);
+
+  /* ======================================================= GALLERY === */
+  const collage = $("#collage"), filtersEl = $("#filters");
+  const tiles = PHOTOS.map((p, i) => {
+    const c = CAT[p.cat];
+    const fig = document.createElement("figure");
+    fig.className = "tile reveal" + (p.feature ? " feature" : "") + (p.inset ? " inset " + p.inset : "");
+    fig.dataset.cat = p.cat; fig._p = p;
+    const labelPos = (p.wm.pos[0] === "b" ? "top" : "bottom") + (p.wm.pos[1] === "l" && p.wm.pos[0] !== "b" ? " right" : "");
+    const srcset = `${disp(p, 640)} 640w, ${disp(p, 1280)} 1280w`;
+    fig.innerHTML = `<button class="open" type="button" aria-label="Open photograph ${i + 1}: ${c.label}">
+        <div class="frame" style="aspect-ratio:${p.w} / ${p.h}">
+          <img class="ph" src="${disp(p, 640)}" srcset="${srcset}" sizes="${p.feature ? "(min-width:1200px) 48vw, (min-width:820px) 64vw, 96vw" : "(min-width:1200px) 24vw, (min-width:820px) 32vw, 48vw"}"
+               width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="Photograph from the ${c.label} collection">
+          <img class="wm" alt="" aria-hidden="true">
+          <span class="tile-label ${labelPos}">${c.label}</span>
+        </div>
+      </button>`;
+    placeWatermark($(".wm", fig), p.w, p.h, p.wm);
+    const img = $("img.ph", fig);
+    const done = () => img.classList.add("is-loaded");
+    img.complete && img.naturalWidth ? done() : img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+    collage.appendChild(fig);
+    return fig;
+  });
+
+  // filters
+  let current = "all";
+  const filterDefs = [{ key: "all", label: "All" }, { key: "bw", label: "Black & White" }, ...CATEGORIES];
+  filtersEl.innerHTML = filterDefs.map(f => `<button type="button" data-cat="${f.key}" aria-pressed="${f.key === "all"}">${f.label}<sup>${f.key === "all" ? PHOTOS.length : counts[f.key]}</sup></button>`).join("") +
+    `<span class="count" id="filterCount" aria-live="polite"></span>`;
+  filtersEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setFilter(b.dataset.cat); });
+
+  function setFilter(key, fromMap = false) {
+    if (key === current && !fromMap) return;
+    current = key;
+    $$("button", filtersEl).forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === key));
+    const activeBtn = $(`button[data-cat="${key}"]`, filtersEl);
+    if (activeBtn && filtersEl.scrollWidth > filtersEl.clientWidth) filtersEl.scrollTo({ left: activeBtn.offsetLeft - 24, behavior: "smooth" });
+    collage.classList.add("is-switching");
+    setTimeout(() => {
+      tiles.forEach(t => {
+        t.hidden = !(key === "all" || t.dataset.cat === key || (key === "bw" && isBW(t._p)));
+        if (t._p.mono) setTileEdit(t, key === "bw");   // show the monochrome edit inside Black & White
+        t.classList.remove("is-in");
+      });
+      layout();
+      collage.classList.remove("is-switching");
+      revealVisible(true);
+    }, reduceMotion ? 0 : 280);
+    const n = key === "all" ? PHOTOS.length : counts[key];
+    $("#filterCount").textContent = `${n} photographs`;
+  }
+  $("#filterCount").textContent = `${PHOTOS.length} photographs`;
+
+  // swap a tile between its colour and monochrome edit
+  function setTileEdit(t, mono) {
+    const p = t._p, id = mono ? p.mono.id : p.id;
+    const img = $("img.ph", t);
+    if (img.dataset.edit === (mono ? "mono" : "colour")) return;
+    img.dataset.edit = mono ? "mono" : "colour";
+    img.srcset = `${disp(p, 640, id)} 640w, ${disp(p, 1280, id)} 1280w`;
+    img.src = disp(p, 640, id);
+    placeWatermark($(".wm", t), p.w, p.h, mono ? p.mono.wm : p.wm);
+  }
+
+  // masonry-style layout: each tile spans rows in proportion to its photo
+  const ROW = 4;
+  function layout() {
+    const cs = getComputedStyle(collage);
+    const cols = parseInt(cs.getPropertyValue("--cols")) || 3;
+    const gap = parseFloat(cs.columnGap) || 0;
+    const colW = (collage.clientWidth - gap * (cols - 1)) / cols;
+    tiles.forEach(t => {
+      if (t.hidden) return;
+      const p = t._p;
+      const span = p.feature && cols >= 2 ? 2 : 1;
+      const w = colW * span + gap * (span - 1);
+      let h = w * p.h / p.w;
+      if (t.classList.contains("inset")) {
+        const top = Math.round(w * 0.1);
+        t.style.setProperty("--inset-top", top + "px");
+        h = w * 0.84 * p.h / p.w + top;
+      }
+      t.style.gridColumn = `span ${span}`;
+      t.style.gridRowEnd = `span ${Math.ceil((h + gap) / ROW)}`;
+    });
+    // pop-out origin: keep enlarged photos inside the viewport at the edges
+    const cw = collage.clientWidth;
+    tiles.forEach(t => {
+      if (t.hidden) return;
+      const l = t.offsetLeft, r = l + t.offsetWidth;
+      const hx = l < 8 ? "left" : r > cw - 8 ? "right" : "center";
+      $(".frame", t).style.setProperty("--origin", hx + " center");
+    });
+  }
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => { layout(); centreMap(); }, 120); });
+  layout();
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    let k = 0;
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.style.setProperty("--delay", (k++ % 6) * 70 + "ms"); en.target.classList.add("is-in"); io.unobserve(en.target); }
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+  function revealVisible(reset) { tiles.forEach(t => { if (!t.hidden) { if (reset) io.unobserve(t); io.observe(t); } }); }
+  revealVisible();
+
+  // hover pop-out (mouse) and tap pop-out (touch)
+  let popped = null;
+  function pop(t) {
+    if (popped && popped !== t) popped.classList.remove("is-pop");
+    popped = t;
+    if (t) { t.classList.add("is-pop"); collage.classList.add("is-popping"); }
+    else collage.classList.remove("is-popping");
+  }
+  collage.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const t = e.target.closest(".tile"); if (t && t !== popped) pop(t);
+  });
+  collage.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { if (popped) popped.classList.remove("is-pop"); pop(null); } });
+  collage.addEventListener("focusin", (e) => { const t = e.target.closest(".tile"); if (t && e.target.matches(":focus-visible")) pop(t); });   // keyboard only
+  collage.addEventListener("focusout", () => { if (popped) popped.classList.remove("is-pop"); pop(null); });
+  let lastPointer = "mouse";
+  collage.addEventListener("pointerdown", (e) => { lastPointer = e.pointerType; });
+  collage.addEventListener("touchstart", () => { lastPointer = "touch"; }, { passive: true });
+  collage.addEventListener("click", (e) => {
+    const t = e.target.closest(".tile"); if (!t) return;
+    const touch = lastPointer === "touch" || lastPointer === "pen" || !canHover.matches;
+    lastPointer = "mouse";
+    if (touch && e.detail !== 0 && popped !== t) { pop(t); return; }   // touch: first tap pops, second opens
+    openLightbox(t);
+  });
+  document.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" && popped && !e.target.closest(".tile")) { popped.classList.remove("is-pop"); pop(null); } });
+
+  /* ====================================================== LIGHTBOX === */
+  const lb = $("#lightbox"), lbImg = $("#lbImg"), lbWm = $("#lbWm"), lbFrame = $("#lbFrame");
+  const lbVariant = $("#lbVariant");
+  let list = [], idx = 0, variant = "colour", lastFocus = null;
+
+  function show(i, dir = 0) {
+    idx = (i + list.length) % list.length;
+    const p = list[idx]._p, c = CAT[p.cat];
+    const useMono = variant === "mono" && p.mono;
+    const id = useMono ? p.mono.id : p.id, src = useMono ? p.mono.src : p.src, wm = useMono ? p.mono.wm : p.wm;
+    const apply = () => {
+      lbImg.src = disp(p, 1280, id);                 // fast display copy first…
+      lbImg.alt = `Photograph from the ${c.label} collection` + (useMono ? " (monochrome edit)" : "");
+      lbImg.width = p.w; lbImg.height = p.h;
+      placeWatermark(lbWm, p.w, p.h, wm, WATERMARK.lightboxSize);
+      const full = new Image();                      // …then the full-resolution original
+      full.onload = () => { if (list[idx] && list[idx]._p === p) lbImg.src = full.src; };
+      full.src = orig(src);
+      lbFrame.classList.remove("is-leaving");
+    };
+    if (dir && !reduceMotion) { lbFrame.classList.add("is-leaving"); setTimeout(apply, 180); } else apply();
+    $("#lbCat").textContent = c.label;
+    $("#lbCount").textContent = `${String(idx + 1).padStart(2, "0")} / ${String(list.length).padStart(2, "0")}`;
+    lbVariant.hidden = !p.mono;
+    $$("button", lbVariant).forEach(b => b.setAttribute("aria-pressed", b.dataset.v === (useMono ? "mono" : "colour")));
+    [list[idx + 1], list[idx - 1]].forEach(n => { if (n) { const im = new Image(); im.src = disp(n._p, 1280); } });
+  }
+  function openLightbox(tile) {
+    list = tiles.filter(t => !t.hidden);
+    variant = current === "bw" ? "mono" : "colour"; lastFocus = document.activeElement;
+    show(list.indexOf(tile));
+    lb.classList.add("is-open"); lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    if (popped) { popped.classList.remove("is-pop"); pop(null); }
+    setTimeout(() => $("#lbClose").focus({ preventScroll: true }), 50);
+  }
+  function closeLightbox() {
+    lb.classList.remove("is-open"); lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  $("#lbClose").addEventListener("click", closeLightbox);
+  $("#lbPrev").addEventListener("click", () => show(idx - 1, -1));
+  $("#lbNext").addEventListener("click", () => show(idx + 1, 1));
+  $("#lbStage").addEventListener("click", (e) => { if (!lbFrame.contains(e.target)) closeLightbox(); });
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
+  lbVariant.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { variant = b.dataset.v; show(idx); } });
+  document.addEventListener("keydown", (e) => {
+    if (!lb.classList.contains("is-open")) { if (e.key === "Escape" && activeKey) closeCard(); return; }
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowRight") show(idx + 1, 1);
+    else if (e.key === "ArrowLeft") show(idx - 1, -1);
+    else if (e.key === "Tab") {   // keep focus inside the viewer
+      const f = $$("button:not([hidden])", lb).filter(b => b.offsetParent);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  // swipe
+  let sx = null, sy = null;
+  lb.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    else if (dy > 90 && Math.abs(dy) > Math.abs(dx) * 1.5) closeLightbox();
+    sx = sy = null;
+  });
+})();
+</script>
+</body>
+</html>

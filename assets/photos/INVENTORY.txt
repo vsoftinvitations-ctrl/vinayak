@@ -1,0 +1,182 @@
+CHITHRAM — PHOTOGRAPH INVENTORY
+================================
+Photos 1 zip : 109 photographs  -> assets/photos/original/part1/
+Photos 2 zip :  49 photographs  -> assets/photos/original/part2/
+Total        : 158 original files (no filenames clashed; nothing was overwritten)
+
+Shown in the gallery            : 140
+Monochrome / colour pairs       : 7 (one gallery tile each, both edits viewable in the lightbox)
+Repeated exports / near-repeats : 11 (kept in original/, not displayed)
+
+By category:
+  Architecture          21
+  Nature                20
+  Street Photography    21
+  People & Portraits    16
+  Travel                25
+  Landscapes            26
+  Details & Textures    11
+
+Hero photograph: part1/frame-156.webp (p1-156)
+No captions or locations were invented: photographs carry only their category.
+
+file                      id       status     details
+------------------------------------------------------------------------------------------------
+part1/frame-001.webp   p1-001   GALLERY    Architecture         watermark top-right     (black logo)
+part1/frame-002.webp   p1-002   GALLERY    People & Portraits   watermark top-right     (black logo)
+part1/frame-003.webp   p1-003   GALLERY    People & Portraits   watermark top-right     (black logo)
+part1/frame-004.webp   p1-004   GALLERY    Architecture         watermark top-left      (black logo)
+part1/frame-005.webp   p1-005   GALLERY    People & Portraits   watermark top-right     (black logo)
+part1/frame-006.webp   p1-006   GALLERY    Architecture         watermark top-right     (black logo)
+part1/frame-007.webp   p1-007   DUPLICATE  repeat of p1-006 — kept here, not shown in the gallery
+part1/frame-008.webp   p1-008   GALLERY    People & Portraits   watermark bottom-left   (white logo)
+part1/frame-009.webp   p1-009   GALLERY    Street Photography   watermark bottom-right  (white logo)
+part1/frame-010.webp   p1-010   GALLERY    Street Photography   watermark bottom-left   (white logo)
+part1/frame-011.webp   p1-011   GALLERY    Street Photography   watermark top-right     (white logo)
+part1/frame-012.webp   p1-012   MONO EDIT  Street Photography   shown via the Colour/Monochrome toggle of p1-064
+part1/frame-013.webp   p1-013   GALLERY    Details & Textures   watermark bottom-left   (white logo)
+part1/frame-014.webp   p1-014   GALLERY    Street Photography   watermark bottom-right  (white logo)
+part1/frame-015.webp   p1-015   GALLERY    People & Portraits   watermark bottom-left   (white logo)
+part1/frame-016.webp   p1-016   GALLERY    Landscapes           watermark bottom-right  (white logo)
+part1/frame-017.webp   p1-017   GALLERY    Landscapes           watermark top-left      (white logo)
+part1/frame-018.webp   p1-018   GALLERY    People & Portraits   watermark top-right     (black logo)
+part1/frame-019.webp   p1-019   MONO EDIT  Street Photography   shown via the Colour/Monochrome toggle of p1-047
+part1/frame-020.webp   p1-020   MONO EDIT  Nature               shown via the Colour/Monochrome toggle of p1-046
+part1/frame-021.webp   p1-021   GALLERY    Street Photography   watermark top-left      (black logo)
+part1/frame-022.webp   p1-022   GALLERY    Landscapes           watermark bottom-right  (white logo)
+part1/frame-023.webp   p1-023   GALLERY    Architecture         watermark bottom-right  (black logo)
+part1/frame-024.webp   p1-024   GALLERY    Details & Textures   watermark bottom-right  (black logo)
+part1/frame-025.webp   p1-025   GALLERY    People & Portraits   watermark top-right     (black logo)
+part1/frame-026.webp   p1-026   GALLERY    People & Portraits   watermark top-right     (black logo)
+part1/frame-027.webp   p1-027   GALLERY    Architecture         watermark bottom-right  (white logo)
+part1/frame-028.webp   p1-028   MONO EDIT  Architecture         shown via the Colour/Monochrome toggle of p1-131
+part1/frame-029.webp   p1-029   GALLERY    People & Portraits   watermark top-left      (white logo)
+part1/frame-030.webp   p1-030   MONO EDIT  Landscapes           shown via the Colour/Monochrome toggle of p2-083
+part1/frame-031.webp   p1-031   GALLERY    Landscapes           watermark top-left      (black logo)
+part1/frame-032.webp   p1-032   GALLERY    Nature               watermark bottom-left   (white logo)
+part1/frame-033.webp   p1-033   GALLERY    Street Photography   watermark top-left      (black logo)
+part1/frame-034.webp   p1-034   GALLERY    Nature               watermark bottom-left   (white logo)
+part1/frame-035.webp   p1-035   GALLERY    Nature               watermark bottom-left   (white logo)
+part1/frame-036.webp   p1-036   GALLERY    Nature               watermark bottom-right  (black logo)
+part1/frame-037.webp   p1-037   GALLERY    Architecture         watermark bottom-right  (white logo)
+part1/frame-038.webp   p1-038   MONO EDIT  Nature               shown via the Colour/Monochrome toggle of p2-105
+part1/frame-039.webp   p1-039   MONO EDIT  Nature               shown via the Colour/Monochrome toggle of p2-106
+part1/frame-040.webp   p1-040   GALLERY    Landscapes           watermark bottom-right  (white logo)
+part1/frame-041.webp   p1-041   GALLERY    Street Photography   watermark bottom-right  (white logo)
+part1/frame-042.webp   p1-042   GALLERY    Travel               watermark bottom-right  (white logo)
+part1/frame-043.webp   p1-043   GALLERY    Architecture         watermark bottom-left   (white logo)
+part1/frame-044.webp   p1-044   GALLERY    Architecture         watermark bottom-right  (white logo)
+part1/frame-045.webp   p1-045   GALLERY    Landscapes           watermark bottom-right  (black logo)
+part1/frame-046.webp   p1-046   GALLERY    Nature               watermark top-left      (black logo)  + monochrome edit p1-020
+part1/frame-047.webp   p1-047   GALLERY    Street Photography   watermark bottom-right  (white logo)  + monochrome edit p1-019
+part1/frame-048.webp   p1-048   GALLERY    Travel               watermark top-right     (white logo)
+part1/frame-049.webp   p1-049   GALLERY    Travel               watermark bottom-right  (white logo)
+part1/frame-050.webp   p1-050   GALLERY    Landscapes           watermark bottom-left   (white logo)
+part1/frame-051.webp   p1-051   GALLERY    Landscapes           watermark bottom-left   (white logo)
+part1/frame-052.webp   p1-052   GALLERY    Travel               watermark bottom-right  (white logo)
+part1/frame-053.webp   p1-053   GALLERY    Travel               watermark bottom-right  (white logo)
+part1/frame-054.webp   p1-054   GALLERY    Travel               watermark top-right     (white logo)
+part1/frame-055.webp   p1-055   GALLERY    Landscapes           watermark bottom-left   (white logo)
+part1/frame-056.webp   p1-056   GALLERY    Landscapes           watermark bottom-left   (white logo)
+part1/frame-057.webp   p1-057   GALLERY    Landscapes           watermark top-left      (black logo)
+part1/frame-058.webp   p1-058   GALLERY    Travel               watermark top-left      (black logo)
+part1/frame-059.webp   p1-059   GALLERY    Nature               watermark bottom-left   (white logo)
+part1/frame-060.webp   p1-060   GALLERY    Nature               watermark bottom-right  (white logo)
+part1/frame-061.webp   p1-061   GALLERY    Details & Textures   watermark bottom-left   (white logo)
+part1/frame-062.webp   p1-062   GALLERY    Details & Textures   watermark bottom-left   (white logo)
+part1/frame-063.webp   p1-063   GALLERY    Landscapes           watermark bottom-right  (white logo)
+part1/frame-064.webp   p1-064   GALLERY    Street Photography   watermark bottom-right  (white logo)  + monochrome edit p1-012
+part1/frame-065.webp   p1-065   GALLERY    Travel               watermark top-right     (black logo)
+part1/frame-066.webp   p1-066   GALLERY    Nature               watermark top-left      (black logo)
+part1/frame-067.webp   p1-067   GALLERY    Nature               watermark top-right     (black logo)
+part1/frame-068.webp   p1-068   GALLERY    Landscapes           watermark bottom-right  (white logo)
+part1/frame-069.webp   p1-069   GALLERY    Travel               watermark bottom-left   (white logo)
+part1/frame-070.webp   p1-070   GALLERY    People & Portraits   watermark bottom-right  (white logo)
+part1/frame-071.webp   p1-071   GALLERY    Landscapes           watermark top-left      (black logo)
+part1/frame-072.webp   p1-072   GALLERY    Landscapes           watermark bottom-left   (white logo)
+part1/frame-073.webp   p1-073   GALLERY    Details & Textures   watermark bottom-left   (white logo)
+part1/frame-074.webp   p1-074   GALLERY    Landscapes           watermark bottom-right  (white logo)
+part1/frame-075.webp   p1-075   GALLERY    Landscapes           watermark top-right     (black logo)
+part1/frame-076.webp   p1-076   GALLERY    Landscapes           watermark bottom-right  (white logo)
+part1/frame-126.webp   p1-126   GALLERY    Architecture         watermark top-right     (black logo)
+part1/frame-127.webp   p1-127   GALLERY    Architecture         watermark bottom-right  (white logo)
+part1/frame-128.webp   p1-128   GALLERY    Street Photography   watermark bottom-left   (white logo)
+part1/frame-129.webp   p1-129   GALLERY    Street Photography   watermark bottom-left   (black logo)
+part1/frame-130.webp   p1-130   GALLERY    Street Photography   watermark bottom-right  (white logo)
+part1/frame-131.webp   p1-131   GALLERY    Architecture         watermark top-right     (black logo)  + monochrome edit p1-028
+part1/frame-132.webp   p1-132   DUPLICATE  repeat of p1-131 — kept here, not shown in the gallery
+part1/frame-133.webp   p1-133   GALLERY    Street Photography   watermark bottom-right  (white logo)
+part1/frame-134.webp   p1-134   GALLERY    Street Photography   watermark bottom-right  (black logo)
+part1/frame-135.webp   p1-135   GALLERY    Street Photography   watermark top-left      (white logo)
+part1/frame-136.webp   p1-136   GALLERY    People & Portraits   watermark bottom-right  (white logo)
+part1/frame-137.webp   p1-137   GALLERY    Street Photography   watermark top-right     (black logo)
+part1/frame-138.webp   p1-138   GALLERY    Street Photography   watermark top-left      (black logo)
+part1/frame-139.webp   p1-139   GALLERY    Street Photography   watermark top-right     (white logo)
+part1/frame-140.webp   p1-140   GALLERY    Details & Textures   watermark bottom-left   (white logo)
+part1/frame-141.webp   p1-141   GALLERY    People & Portraits   watermark bottom-left   (black logo)
+part1/frame-142.webp   p1-142   GALLERY    People & Portraits   watermark bottom-left   (white logo)
+part1/frame-143.webp   p1-143   GALLERY    People & Portraits   watermark bottom-left   (black logo)
+part1/frame-144.webp   p1-144   GALLERY    Architecture         watermark top-left      (white logo)
+part1/frame-145.webp   p1-145   GALLERY    People & Portraits   watermark top-right     (black logo)
+part1/frame-146.webp   p1-146   DUPLICATE  repeat of p1-006 — kept here, not shown in the gallery
+part1/frame-147.webp   p1-147   DUPLICATE  repeat of p1-002 — kept here, not shown in the gallery
+part1/frame-148.webp   p1-148   DUPLICATE  repeat of p1-003 — kept here, not shown in the gallery
+part1/frame-149.webp   p1-149   DUPLICATE  repeat of p1-005 — kept here, not shown in the gallery
+part1/frame-150.webp   p1-150   DUPLICATE  repeat of p1-008 — kept here, not shown in the gallery
+part1/frame-151.webp   p1-151   GALLERY    Architecture         watermark top-left      (white logo)
+part1/frame-152.webp   p1-152   GALLERY    Architecture         watermark top-left      (white logo)
+part1/frame-153.webp   p1-153   GALLERY    Landscapes           watermark bottom-left   (white logo)
+part1/frame-154.webp   p1-154   GALLERY    Street Photography   watermark top-right     (black logo)
+part1/frame-155.webp   p1-155   GALLERY    Street Photography   watermark bottom-right  (black logo)
+part1/frame-156.webp   p1-156   GALLERY    Travel               watermark top-right     (white logo)
+part1/frame-157.webp   p1-157   GALLERY    Details & Textures   watermark bottom-left   (black logo)
+part1/frame-158.webp   p1-158   DUPLICATE  repeat of p1-004 — kept here, not shown in the gallery
+part2/frame-077.webp   p2-077   GALLERY    Nature               watermark bottom-left   (white logo)
+part2/frame-078.webp   p2-078   DUPLICATE  repeat of p1-075 — kept here, not shown in the gallery
+part2/frame-079.webp   p2-079   GALLERY    Landscapes           watermark bottom-right  (white logo)
+part2/frame-080.webp   p2-080   GALLERY    Landscapes           watermark bottom-right  (white logo)
+part2/frame-081.webp   p2-081   GALLERY    Travel               watermark bottom-left   (white logo)
+part2/frame-082.webp   p2-082   GALLERY    Nature               watermark top-left      (white logo)
+part2/frame-083.webp   p2-083   GALLERY    Landscapes           watermark bottom-right  (black logo)  + monochrome edit p1-030
+part2/frame-084.webp   p2-084   GALLERY    People & Portraits   watermark bottom-left   (white logo)
+part2/frame-085.webp   p2-085   GALLERY    Nature               watermark top-left      (black logo)
+part2/frame-086.webp   p2-086   GALLERY    Travel               watermark top-right     (white logo)
+part2/frame-087.webp   p2-087   GALLERY    Travel               watermark top-right     (white logo)
+part2/frame-088.webp   p2-088   DUPLICATE  repeat of p2-089 — kept here, not shown in the gallery
+part2/frame-089.webp   p2-089   GALLERY    Travel               watermark top-right     (white logo)
+part2/frame-090.webp   p2-090   GALLERY    Travel               watermark top-left      (white logo)
+part2/frame-091.webp   p2-091   GALLERY    Travel               watermark top-left      (white logo)
+part2/frame-092.webp   p2-092   GALLERY    Travel               watermark top-left      (white logo)
+part2/frame-093.webp   p2-093   GALLERY    Landscapes           watermark top-left      (black logo)
+part2/frame-094.webp   p2-094   GALLERY    Travel               watermark top-left      (black logo)
+part2/frame-095.webp   p2-095   GALLERY    Nature               watermark bottom-right  (white logo)
+part2/frame-096.webp   p2-096   GALLERY    Travel               watermark bottom-left   (white logo)
+part2/frame-097.webp   p2-097   GALLERY    Travel               watermark bottom-left   (white logo)
+part2/frame-098.webp   p2-098   GALLERY    Travel               watermark top-left      (white logo)
+part2/frame-099.webp   p2-099   GALLERY    Landscapes           watermark top-right     (black logo)
+part2/frame-100.webp   p2-100   GALLERY    Travel               watermark bottom-left   (white logo)
+part2/frame-101.webp   p2-101   GALLERY    Architecture         watermark top-left      (black logo)
+part2/frame-102.webp   p2-102   GALLERY    Nature               watermark bottom-left   (black logo)
+part2/frame-103.webp   p2-103   GALLERY    Nature               watermark top-right     (black logo)
+part2/frame-104.webp   p2-104   GALLERY    Details & Textures   watermark bottom-left   (white logo)
+part2/frame-105.webp   p2-105   GALLERY    Nature               watermark bottom-left   (white logo)  + monochrome edit p1-038
+part2/frame-106.webp   p2-106   GALLERY    Nature               watermark bottom-left   (white logo)  + monochrome edit p1-039
+part2/frame-107.webp   p2-107   GALLERY    Street Photography   watermark top-left      (black logo)
+part2/frame-108.webp   p2-108   GALLERY    Travel               watermark bottom-left   (white logo)
+part2/frame-109.webp   p2-109   GALLERY    Details & Textures   watermark bottom-right  (black logo)
+part2/frame-110.webp   p2-110   GALLERY    Nature               watermark bottom-left   (white logo)
+part2/frame-111.webp   p2-111   GALLERY    Landscapes           watermark top-right     (black logo)
+part2/frame-112.webp   p2-112   GALLERY    Landscapes           watermark top-left      (black logo)
+part2/frame-113.webp   p2-113   GALLERY    Nature               watermark top-left      (black logo)
+part2/frame-114.webp   p2-114   GALLERY    Details & Textures   watermark bottom-right  (white logo)
+part2/frame-115.webp   p2-115   DUPLICATE  repeat of p2-114 — kept here, not shown in the gallery
+part2/frame-116.webp   p2-116   GALLERY    Nature               watermark top-right     (white logo)
+part2/frame-117.webp   p2-117   GALLERY    Travel               watermark top-right     (black logo)
+part2/frame-118.webp   p2-118   GALLERY    Architecture         watermark top-left      (black logo)
+part2/frame-119.webp   p2-119   GALLERY    Details & Textures   watermark bottom-left   (black logo)
+part2/frame-120.webp   p2-120   GALLERY    Architecture         watermark top-right     (black logo)
+part2/frame-121.webp   p2-121   GALLERY    Architecture         watermark top-right     (black logo)
+part2/frame-122.webp   p2-122   GALLERY    Architecture         watermark top-right     (white logo)
+part2/frame-123.webp   p2-123   GALLERY    Architecture         watermark top-left      (white logo)
+part2/frame-124.webp   p2-124   GALLERY    Travel               watermark top-right     (black logo)
+part2/frame-125.webp   p2-125   GALLERY    Architecture         watermark bottom-left   (black logo)
