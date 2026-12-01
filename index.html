@@ -348,6 +348,7 @@ a { color: inherit; }
   position: absolute; z-index: 2; height: auto; pointer-events: none; user-select: none;
   opacity: var(--wm-opacity); width: var(--wm-w, 18%); min-width: 42px;
 }
+.collage .wm { min-width: 24px; }
 .wm.bl { left: var(--wm-x); bottom: var(--wm-y); }
 .wm.br { right: var(--wm-x); bottom: var(--wm-y); }
 .wm.bc { left: 50%; bottom: var(--wm-y); transform: translateX(-50%); }
@@ -628,7 +629,7 @@ a { color: inherit; }
                 search, bottom corners preferred) and then checked by
                 eye; edit any entry to move a watermark.
    ================================================================== */
-const WATERMARK = { size: 0.20, margin: 0.035, opacity: 0.62, lightboxSize: 0.14 };
+const WATERMARK = { size: 0.11, margin: 0.035, opacity: 0.62, lightboxSize: 0.14 };
 
 const CATEGORIES = [
   { key: "architecture", label: "Architecture",       place: "The Temple",      preview: "p2-118", icon: '<path d="M3 20.5h18M5.5 20.5V12M18.5 20.5V12M4 12h16M6.5 12 12 5.5 17.5 12M12 5.5V3M10 20.5v-4.2a2 2 0 0 1 4 0v4.2"/>' },
